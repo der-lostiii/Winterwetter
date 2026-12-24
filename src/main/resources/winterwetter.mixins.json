@@ -2,6 +2,6 @@
   "required": true,
   "package": "winterwetter.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["LevelMixin", "ClientLevelMixin"],
+  "client": ["LevelMixin", "ClientLevelMixin", "WeatherEffectRendererMixin"],
   "injectors": { "defaultRequire": 1 }
 }
