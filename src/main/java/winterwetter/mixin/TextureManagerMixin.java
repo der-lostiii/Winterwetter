@@ -10,6 +10,9 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(TextureManager.class)
 public abstract class TextureManagerMixin {
+	// Anzahl der Bilder snow_0 bis snow_32; jedes hat eine Flocke mehr.
+	private static final int STUFEN = 33;
+
 	// Tauscht das Schneebild je nach Wetter gegen eines mit weniger Flocken.
 	@ModifyVariable(method = "getTexture", at = @At("HEAD"), argsOnly = true)
 	private Identifier winterwetter$schneeBild(Identifier id) {
@@ -20,11 +23,12 @@ public abstract class TextureManagerMixin {
 		if (level == null) {
 			return id;
 		}
-		float regen = level.getRainLevel(1.0F);
-		if (regen >= 0.8F) {
+		// 0.0 = klares Wetter, 1.0 = voller Regen
+		float anteil = (level.getRainLevel(1.0F) - 0.35F) / 0.65F;
+		int stufe = Math.max(0, Math.round(anteil * STUFEN));
+		if (stufe >= STUFEN) {
 			return id;
 		}
-		String bild = regen < 0.55F ? "snow_light" : "snow_medium";
-		return Identifier.fromNamespaceAndPath("winterwetter", "textures/environment/" + bild + ".png");
+		return Identifier.fromNamespaceAndPath("winterwetter", "textures/environment/snow_" + stufe + ".png");
 	}
 }

@@ -6,7 +6,8 @@
     "LevelMixin",
     "ClientLevelMixin",
     "WeatherEffectRendererMixin",
-    "TextureManagerMixin"
+    "TextureManagerMixin",
+    "TerrainParticleMixin"
   ],
   "injectors": {
     "defaultRequire": 1
