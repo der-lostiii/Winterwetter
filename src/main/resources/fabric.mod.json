@@ -5,6 +5,13 @@
   "name": "Winterwetter",
   "description": "Es schneit immer, nur bei dir: leicht bei klarem Wetter, stark bei Regen und Gewitter.",
   "environment": "client",
-  "mixins": ["winterwetter.mixins.json"],
-  "depends": { "fabricloader": ">=0.18.0", "minecraft": "26.3", "java": ">=25" }
+  "mixins": [
+    "winterwetter.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
 }
