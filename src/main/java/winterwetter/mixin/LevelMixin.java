@@ -18,10 +18,10 @@ public abstract class LevelMixin {
 	public abstract boolean canHaveWeather();
 
 	@Inject(method = "getRainLevel", at = @At("RETURN"), cancellable = true)
-	private void winterwetter$mindestSchnee(float partialTick, CallbackInfoReturnable<Float> cir) {
+	private void winterwetter$weicherSchnee(float partialTick, CallbackInfoReturnable<Float> cir) {
 		// Nur auf der Client-Seite und nur in Welten mit Wetter (nicht Nether/End).
 		if ((Object) this instanceof ClientLevel && this.canHaveWeather()) {
-			cir.setReturnValue(Math.max(cir.getReturnValueF(), LEICHTER_SCHNEE));
+			cir.setReturnValue(LEICHTER_SCHNEE + (1.0F - LEICHTER_SCHNEE) * cir.getReturnValueF());
 		}
 	}
 }

@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(TextureManager.class)
 public abstract class TextureManagerMixin {
-	// Anzahl der Bilder snow_0 bis snow_32; jedes hat eine Flocke mehr.
-	private static final int STUFEN = 33;
+	// Anzahl der Bilder snow_0 bis snow_38; jedes hat eine Flocke mehr.
+	private static final int STUFEN = 39;
 
 	// Tauscht das Schneebild je nach Wetter gegen eines mit weniger Flocken.
 	@ModifyVariable(method = "getTexture", at = @At("HEAD"), argsOnly = true)
